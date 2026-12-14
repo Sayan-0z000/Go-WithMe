@@ -8,7 +8,7 @@ import { ConvexClientProvider } from "./ConvexClientProvider";
 
 
 export const metadata: Metadata = {
-  title: "Go WithMe — AI Travel Planner",
+  title: "Go WithMe — AI Based Travel Planner",
   description: "Plan personalized day-by-day travel itineraries, hotels, and interactive maps in seconds with AI.",
   icons: {
     icon: "/logo.svg", // Replace with "/logo.png" if your logo file in public/ is a PNG
