@@ -57,7 +57,7 @@ function ViewTrip() {
         <div className='flex flex-col h-screen w-screen overflow-hidden bg-white'>
             <div className='grid grid-cols-1 md:grid-cols-10 h-full overflow-hidden'>
                 
-                {/* LEFT SIDE: Scrollable Itinerary (1/3 width) */}
+                {/* LEFT SIDE: Scrollable Itinerary (1/2 width on desktop) */}
                 <div className='md:col-span-5 h-full overflow-y-auto p-4 md:p-10 custom-scrollbar border-r'>
                     <div className='w-full mx-auto'>
                         <h1 className='text-3xl font-extrabold mb-8 text-slate-900'>Trip Itinerary</h1>
@@ -70,14 +70,28 @@ function ViewTrip() {
                     </div>
                 </div>
 
-                {/* RIGHT SIDE: Fixed Map (2/3 width) */}
+                {/* RIGHT SIDE: Fixed Map with Floating Legend (1/2 width on desktop) */}
                 <div className='md:col-span-5 h-full bg-slate-50 relative'>
                     {tripData && (
-                        <GlobalMap 
-                            posix={[coords.lat, coords.lng]} 
-                            hotels={tripData?.tripDetail?.hotels}
-                            itinerary={tripData?.tripDetail?.itinerary}
-                        />
+                        <>
+                            {/* Map Marker Legend Overlay (Top-Right) */}
+                            <div className='absolute top-3 right-3 z-1000 bg-white/95 backdrop-blur-sm px-3.5 py-2 rounded-lg shadow-md border border-slate-200 flex items-center gap-4 text-xs font-medium text-slate-700'>
+                                <div className='flex items-center gap-1.5'>
+                                    <span className='w-3 h-3 rounded-full bg-yellow-400 border border-yellow-600 inline-block' />
+                                    <span>Hotels</span>
+                                </div>
+                                <div className='flex items-center gap-1.5'>
+                                    <span className='w-3 h-3 rounded-full bg-green-600 border border-green-800 inline-block' />
+                                    <span>Visiting Places</span>
+                                </div>
+                            </div>
+
+                            <GlobalMap 
+                                posix={[coords.lat, coords.lng]} 
+                                hotels={tripData?.tripDetail?.hotels}
+                                itinerary={tripData?.tripDetail?.itinerary}
+                            />
+                        </>
                     )}
                 </div>
 

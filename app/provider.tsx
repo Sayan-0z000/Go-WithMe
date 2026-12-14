@@ -14,7 +14,7 @@ function Provider({
   children: React.ReactNode;
 }>) {
 
-    const CreateUser=useMutation(api.user.CreateNewUser)
+    const CreateUser = useMutation(api.user.CreateNewUser)
     const[userDetail, setUserDetail] = useState<any>();
     const[tripDetailInfo,setTripDetailInfo] = useState<TripInfo|null>(null);
 
