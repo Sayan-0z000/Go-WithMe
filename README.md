@@ -22,8 +22,8 @@
 | Layer | Technology |
 | :--- | :--- |
 | **Frontend Framework** | Next.js (App Router), React, TypeScript |
-| **Styling & UI** | Tailwind CSS, Lucide Icons, Aceternity UI |
-| **AI & LLM Routing** | OpenAI SDK + OpenRouter API (`openrouter/free` & multi-model fallback) |
+| **Styling & UI** | Tailwind CSS, Lucide Icons, ShadCn UI |
+| **AI & LLM Routing** | OpenAI SDK + OpenRouter API (`meta/muse-ember-1.1:free`, `nvidia/nemotron-3.5-super-vl:free`, `google/gemma-4-26b-a4b-it:free`) |
 | **Backend & Database** | Convex (Real-time serverless database & queries) |
 | **Authentication** | Clerk |
 | **Maps & Geolocation** | Leaflet / MapLibre GL, Google Places / Geoapify APIs |
@@ -34,15 +34,101 @@
 
 ## Project Structure
 
-```text
-├── app/
-│   ├── api/
-│   │   └── arcjet/aimodel/    # Serverless API route for OpenRouter AI & Arcjet rate limiting
-│   ├── create-new-trip/       # Conversational ChatBox & 3D GlobalMap trip builder
-│   ├── view-trip/[tripid]/    # Split-screen Itinerary details & interactive Map with legend
-│   ├── my-trips/              # Saved user trips dashboard
-│   └── provider.tsx           # Global user & trip context providers
-├── convex/
-│   ├── schema.ts              # Convex database schema (UserTable, TripDetailTable)
-│   └── tripDetail.ts          # Queries & mutations for storing/fetching itineraries
-└── public/                    # Static assets and logos
+ai-based-travel-planner
+├── app
+├── components
+├── context
+├── convex
+├── hooks
+├── lib
+├── public
+├── utils
+├── .env
+├── .env.local
+├── .gitignore
+├── components.json
+├── eslint.config.mjs
+├── middleware.tsx
+├── next-env.d.ts
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── README.md
+├── tsconfig.json
+  ├── (auth)
+  ├── api
+  ├── contact-us
+  ├── create-new-trip
+  ├── my-trips
+  ├── pricing
+  ├── view-trip
+  ├── _components
+  ├── ConvexClientProvider.tsx
+  ├── favicon.ico
+  ├── globals.css
+  ├── layout.tsx
+  ├── page.tsx
+  ├── provider.tsx
+    ├── sign-in
+    ├── sign-up
+      ├── [[...sign-in]]
+      ├── [[...sign-up]]
+    ├── arcjet
+    ├── google-place-detail
+      ├── aimodel
+      ├── route.ts
+      ├── route.tsx
+    ├── page.tsx
+    ├── _components
+    ├── page.tsx
+      ├── BudgetUi.tsx
+      ├── ChatBox.tsx
+      ├── EmptyBoxState.tsx
+      ├── FinalUi.tsx
+      ├── GlobalGlobe.tsx
+      ├── GlobalMap.tsx
+      ├── GroupSizeUi.tsx
+      ├── HotelCardItem.tsx
+      ├── Itinerary.tsx
+      ├── PlaceCardItem.tsx
+      ├── SelectDaysUi.tsx
+    ├── _components
+    ├── page.tsx
+      ├── MyTripCardItem.tsx
+    ├── page.tsx
+    ├── [tripid]
+      ├── page.tsx
+    ├── Header.tsx
+    ├── Hero.tsx
+    ├── PopularCityList.tsx
+  ├── ui
+    ├── apple-cards-carousel.tsx
+    ├── button.tsx
+    ├── hero-video-dialog.tsx
+    ├── input.tsx
+    ├── textarea.tsx
+    ├── timeline.tsx
+  ├── TripDetailContext.tsx
+  ├── UserDetailContext.tsx
+  ├── _generated
+  ├── schema.ts
+  ├── tripDetail.ts
+  ├── user.ts
+    ├── api.d.ts
+    ├── api.js
+    ├── dataModel.d.ts
+    ├── server.d.ts
+    ├── server.js
+  ├── use-outside-click.tsx
+  ├── utils.ts
+  ├── file.svg
+  ├── globe.svg
+  ├── logo.svg
+  ├── next.svg
+  ├── placeholder.jpg
+  ├── trip.jpeg
+  ├── vercel.svg
+  ├── window.svg
+  ├── arcjet.tsx
+  ├── openai.tsx
