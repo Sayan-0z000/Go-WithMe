@@ -12,8 +12,8 @@ export const aj = arcjet({
       mode: "LIVE",
       characteristics: ["userId"],
       refillRate: 5,
-      interval: 86400, // 24 hours in seconds
-      capacity: 5,
+      interval: 86400,
+      capacity: 10,
     }),
   ],
 });

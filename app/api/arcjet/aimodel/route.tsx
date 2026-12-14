@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai"
-import { aj } from "../route";
+import { aj } from "@/utils/arcjet";
 import { auth, currentUser } from "@clerk/nextjs/server";
 
 export const openai = new OpenAI({
@@ -97,17 +97,23 @@ export async function POST(req:NextRequest) {
       })
     }
 
-    try{
+    try {
     const completion = await openai.chat.completions.create({
-    model: "x-ai/grok-4.1-fast",
-    response_format:{type:'json_object'},
-    messages: [
-      {
-        role:'system',
-        content: isFinal?FINAL_PROMPT:PROMPT
-      },
-      ...messages
-    ],
+      model: "meta/muse-ember-1.1:free",
+      // @ts-ignore - OpenRouter fallback routing parameter
+      models: [
+        "nvidia/nemotron-3.5-super-vl:free",,
+        "google/gemma-4-26b-a4b-it:free",
+      ],
+      response_format: { type: 'json_object' },
+      messages: [
+        {
+          role: 'system',
+          content: isFinal ? FINAL_PROMPT : PROMPT
+        },
+        ...messages
+      ],
+
   });
   console.log(completion.choices[0].message)
   const message=completion.choices[0].message;
